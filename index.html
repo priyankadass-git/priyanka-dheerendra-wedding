@@ -430,6 +430,23 @@
         gap: 8px;
       }
     }
+    .ganesha-badge {
+  width: min(118px, 30vw);
+  height: auto;
+  max-height: 132px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 16px;
+  filter: drop-shadow(0 5px 8px rgba(112, 67, 35, 0.16));
+}
+
+@media (max-width: 600px) {
+  .ganesha-badge {
+    width: 88px;
+    max-height: 100px;
+    margin-bottom: 12px;
+  }
+}
   </style>
 </head>
 <body>
@@ -443,7 +460,7 @@
   </div>
 
   <header class="hero">
-    <div class="ganesha-badge" title="Shubho Bibaho">&#2384;</div>
+    <img class="ganesha-badge" src="ganesha.png" alt="Lord Ganesha" title="Shubho Bibaho" />
     <span class="eyebrow">A Wedding Celebration</span>
     <p class="hero-date">Together with their families</p>
     <h1>Priyanka <span>&amp;</span> Dheerendra</h1>
@@ -511,38 +528,36 @@
       <h2>Wedding Celebrations</h2>
 
       <div class="events-grid">
-        <div class="event-card">
-          <span class="event-icon">&#128591;</span>
-          <h3>Ashirbaad Ceremony</h3>
-          <p class="event-detail">Monday, 25 January 2027</p>
-          <p class="event-detail">12:00 PM onwards</p>
-          <p class="event-detail">&#128205; Madhyamgram, Kolkata</p>
-        </div>
 
-        <div class="event-card">
-          <span class="event-icon">&#127926;</span>
-          <h3>Sangeet Ceremony</h3>
-          <p class="event-detail">Monday, 25 January 2027</p>
-          <p class="event-detail">7:00 PM onwards</p>
-          <p class="event-detail">&#128205; Madhyamgram, Kolkata</p>
-        </div>
+    <div class="event-card">
+      <div class="event-icon">🌿</div>
+      <h3>Mahendi</h3>
+      <p class="event-date">Sunday, 24 January 2027</p>
+      <p class="event-location">📍 Madhyamgram</p>
+    </div>
 
-        <div class="event-card">
-          <span class="event-icon">&#127804;</span>
-          <h3>Haldi Ceremony</h3>
-          <p class="event-detail">Tuesday, 26 January 2027</p>
-          <p class="event-detail">9:00 AM onwards</p>
-          <p class="event-detail">&#128205; Madhyamgram, Kolkata</p>
-        </div>
+    <div class="event-card">
+      <div class="event-icon">🙏</div>
+      <h3>Pujan, Ashirbaad & Aiburobhaat</h3>
+      <p class="event-date">Monday, 25 January 2027</p>
+      <p class="event-location">📍 Madhyamgram</p>
+    </div>
 
-        <div class="event-card">
-          <span class="event-icon">&#128141;</span>
-          <h3>Marriage</h3>
-          <p class="event-detail">Tuesday, 26 January 2027</p>
-          <p class="event-detail">6:00 PM onwards</p>
-          <p class="event-detail">&#128205; Madhyamgram, Kolkata</p>
-        </div>
-      </div>
+    <div class="event-card">
+      <div class="event-icon">🌼</div>
+      <h3>Haldi</h3>
+      <p class="event-date">Tuesday, 26 January 2027</p>
+      <p class="event-location">📍 New Town</p>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">💍</div>
+      <h3>Marriage</h3>
+      <p class="event-date">Tuesday, 26 January 2027</p>
+      <p class="event-location">📍 New Town</p>
+    </div>
+
+  </div>
 
       <div class="action-row">
         <button class="btn-pastel btn-secondary" onclick="viewLocation()">
