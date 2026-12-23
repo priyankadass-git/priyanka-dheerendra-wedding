@@ -435,12 +435,11 @@
 <body>
 
   <audio id="bgMusic" loop>
-    <source src="shehnai-score.mp3" type="audio/mpeg" />
+    <source src="kaafi-hai.mp3" type="audio/mpeg" />
   </audio>
 
   <div class="floating-controls">
     <button class="pill-btn" id="musicBtn" onclick="toggleMusic()">&#9835; Play Music</button>
-    <button class="pill-btn" onclick="toggleModal(true)">&#128444;&#65039; Add Your Photos</button>
   </div>
 
   <header class="hero">
@@ -448,7 +447,6 @@
     <span class="eyebrow">A Wedding Celebration</span>
     <p class="hero-date">Together with their families</p>
     <h1>Priyanka <span>&amp;</span> Dheerendra</h1>
-    <p class="hero-date">26 January 2027 &bull; Madhyamgram, Kolkata</p>
 
     <div class="hero-photo-frame">
       <img id="heroImg" src="couple-main.jpg" alt="Priyanka & Dheerendra" />
@@ -578,40 +576,14 @@
     <p style="margin-top: 8px;">With love &amp; blessings</p>
   </footer>
 
-  <div class="modal-backdrop" id="photoModal" onclick="if(event.target===this) toggleModal(false)">
-    <div class="modal-card">
-      <h3>Personalize Photos</h3>
-      <p style="font-size: 0.88rem; color: var(--text-muted);">
-        Preview your own couple photos immediately, or save your photos as <strong>couple-main.jpg</strong>,
-        <strong>couple-1.jpg</strong>, <strong>couple-2.jpg</strong>, and <strong>couple-3.jpg</strong> in the same folder.
-      </p>
-      <div class="upload-field">
-        <label>1. Main Hero Portrait</label>
-        <input type="file" accept="image/*" onchange="previewPhoto(event, 'heroImg')" />
-      </div>
-      <div class="upload-field">
-        <label>2. Gallery Photo 1</label>
-        <input type="file" accept="image/*" onchange="previewPhoto(event, 'galleryImg1')" />
-      </div>
-      <div class="upload-field">
-        <label>3. Gallery Photo 2</label>
-        <input type="file" accept="image/*" onchange="previewPhoto(event, 'galleryImg2')" />
-      </div>
-      <div class="upload-field">
-        <label>4. Gallery Photo 3</label>
-        <input type="file" accept="image/*" onchange="previewPhoto(event, 'galleryImg3')" />
-      </div>
-      <div style="text-align: right; margin-top: 18px;">
-        <button class="btn-pastel btn-primary" onclick="toggleModal(false)">Done</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Placeholder SVG generator so local image slots render cleanly before you add your own JPGs
-    function setPlaceholderSVG(imgId, label, bg1, bg2) {
+    // Load the wedding photos from the repository root.
+    // If a file is missing, show a pastel placeholder instead.
+    function setPlaceholderSVG(imgId, fileName, label, bg1, bg2) {
       const img = document.getElementById(imgId);
+
       img.onerror = function () {
+        img.onerror = null; // Prevent repeated error handling.
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
           <defs>
             <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -623,16 +595,17 @@
           <circle cx="300" cy="330" r="95" fill="rgba(255,255,255,0.55)"/>
           <text x="300" y="342" font-family="Georgia, serif" font-size="34" fill="#7d6e6b" text-anchor="middle">P &amp; D</text>
           <text x="300" y="485" font-family="sans-serif" font-size="22" fill="#7d6e6b" text-anchor="middle">${label}</text>
-          <text x="300" y="520" font-family="sans-serif" font-size="16" fill="#9a8b88" text-anchor="middle">Click "Add Your Photos" to preview</text>
         </svg>`;
         img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       };
+
+      img.src = fileName;
     }
 
-    setPlaceholderSVG("heroImg", "Main Couple Photo", "#f9ecea", "#f2cbb8");
-    setPlaceholderSVG("galleryImg1", "Photo 1 (couple-1.jpg)", "#eef3ee", "#dcd6e8");
-    setPlaceholderSVG("galleryImg2", "Photo 2 (couple-2.jpg)", "#f9ecea", "#dcd6e8");
-    setPlaceholderSVG("galleryImg3", "Photo 3 (couple-3.jpg)", "#f2cbb8", "#eef3ee");
+    setPlaceholderSVG("heroImg", "couple-main.jpg", "Main Couple Photo", "#f9ecea", "#f2cbb8");
+    setPlaceholderSVG("galleryImg1", "couple-1.jpg", "Photo 1", "#eef3ee", "#dcd6e8");
+    setPlaceholderSVG("galleryImg2", "couple-2.jpg", "Photo 2", "#f9ecea", "#dcd6e8");
+    setPlaceholderSVG("galleryImg3", "couple-3.jpg", "Photo 3", "#f2cbb8", "#eef3ee");
 
     // Live Countdown to 26 January 2027, 6:00 PM IST
     const weddingDate = new Date("2027-01-26T18:00:00+05:30").getTime();
@@ -705,17 +678,6 @@
       link.click();
     }
 
-    // Live Photo Preview Modal
-    function toggleModal(show) {
-      document.getElementById("photoModal").classList.toggle("open", show);
-    }
-
-    function previewPhoto(event, imgId) {
-      const file = event.target.files[0];
-      if (file) {
-        document.getElementById(imgId).src = URL.createObjectURL(file);
-      }
-    }
   </script>
 </body>
 </html>
